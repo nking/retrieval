@@ -202,7 +202,8 @@ class WriteTowerProducts(unittest.TestCase):
                 raise ValueError(
                     "Movie catalog embeddings tensor is empty. Cannot build searcher.")
             
-            MOVIE_OFFSET = int(tf.shape(catalog_user_ids)[0])
+            MOVIE_OFFSET = int(tf.shape(catalog_user_ids)[0]) + 1 #0 becomes 6041.
+            print(f"*** MOVIE_OFFSET = {MOVIE_OFFSET}")
             ann_searcher = self.build_searcher(movie_catalog_embeddings, n_search, normalize=False)
             
             neighbors, distances = self.search_batch(ann_searcher, user_catalog_embeddings, n_search)
